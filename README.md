@@ -4,34 +4,34 @@ Zadanie z modułu Angular. Repozytorium zawiera kod startowy aplikacji Moonbase 
 
 ## Zadanie
 
-- Generate a new Card component inside the shared folder using Angular CLI.
-- Replace generic template in Card with the recurring html from Dashboard.
-- Import Card into Dashboard.
-- Replace all recurring html with separate instances of Card component
-- Inside CardComponent, create two input signals:
-  - title — required input
-  - quantity — input with a default value of 0
-- Display both input values inside card.component.html.
-Remember to read input signals by calling them with parentheses:
+Dashboard zawiera cztery karty statusowe o tej samej strukturze. Wydziel kartę do osobnego komponentu i przekaż do niej dane za pomocą inputów.
+
+1. Wygeneruj komponent `Card` w folderze `src/app/shared` przy pomocy Angular CLI.
+2. Zastąp domyślny szablon w `card.html` powtarzalnym kodem HTML jednej karty z Dashboardu.
+3. Zaimportuj `Card` do komponentu `Dashboard`.
+4. Zastąp powtarzalny HTML w `dashboard.html` osobnymi instancjami komponentu `Card`.
+5. W komponencie `Card` utwórz dwa input signals:
+   - `title`: wymagany input,
+   - `quantity`: input z domyślną wartością `0`.
+6. Wyświetl wartości obu inputów w `card.html`. Pamiętaj, że input signal odczytujesz, wywołując go z nawiasami:
 
 ```
 {{ title() }}
 {{ quantity() }}
 ```
 
-- Pass values from DashboardComponent to CardComponent using property binding.
-For example:
+7. Przekaż wartości z `Dashboard` do `Card` za pomocą property bindingu, na przykład:
 
 ```
 <app-card
-   [title]="'Active Missions'"
-   [quantity]="12"
- />
+  [title]="'Active Missions'"
+  [quantity]="12"
+/>
 ```
 
-Each card should receive different values for title and quantity.
+Każda karta powinna otrzymać inne wartości `title` i `quantity`.
 
-💡 Required inputs must always receive a value. Inputs with default values can be omitted, and Angular will use the default instead.
+💡 Wymagany input zawsze musi otrzymać wartość. Input z wartością domyślną możesz pominąć, wtedy Angular użyje wartości domyślnej.
 
 ## Jak zacząć
 
