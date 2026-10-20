@@ -4,34 +4,30 @@ Zadanie z modułu Angular. Repozytorium zawiera kod startowy aplikacji Moonbase 
 
 ## Zadanie
 
-Dashboard zawiera cztery karty statusowe o tej samej strukturze. Wydziel kartę do osobnego komponentu i przekaż do niej dane za pomocą inputów.
+Wydziel powtarzającą się kartę statusową z Dashboardu do osobnego, reużywalnego komponentu.
 
-1. Wygeneruj komponent `Card` w folderze `src/app/shared` przy pomocy Angular CLI.
-2. Zastąp domyślny szablon w `card.html` powtarzalnym kodem HTML jednej karty z Dashboardu.
+💡 W `dashboard.html` znajdują się cztery karty statusowe: Total Missions, Active Missions, Open Incidents oraz Critical Incidents. Wszystkie mają dokładnie tę samą strukturę, a różnią się jedynie danymi. To dobry moment, aby rozpoznać powtarzalny fragment UI, który powinien stać się osobnym komponentem.
+
+1. Wygeneruj nowy komponent `Card` w folderze `src/app/shared` przy pomocy Angular CLI.
+2. Zastąp wygenerowany szablon komponentu `Card` powtarzającym się fragmentem HTML z Dashboardu.
 3. Zaimportuj `Card` do komponentu `Dashboard`.
-4. Zastąp powtarzalny HTML w `dashboard.html` osobnymi instancjami komponentu `Card`.
-5. W komponencie `Card` utwórz dwa input signals:
-   - `title`: wymagany input,
-   - `quantity`: input z domyślną wartością `0`.
-6. Wyświetl wartości obu inputów w `card.html`. Pamiętaj, że input signal odczytujesz, wywołując go z nawiasami:
+4. Zastąp powtarzający się HTML osobnymi instancjami komponentu `Card`.
+5. W pliku `dashboard.ts` utwórz interfejs `StatusCard` z polami `id`, `title` oraz `value`, a następnie przygotuj osobny obiekt `StatusCard` dla każdej z czterech kart.
+6. W komponencie `Card` utwórz wymagany input signal `card` typu `StatusCard`.
+7. Wyświetl tytuł i wartość karty w `card.html`. Pamiętaj, że input signal odczytujesz, wywołując go z nawiasami:
 
 ```
-{{ title() }}
-{{ quantity() }}
+{{ card().title }}
+{{ card().value }}
 ```
 
-7. Przekaż wartości z `Dashboard` do `Card` za pomocą property bindingu, na przykład:
+8. Przekaż odpowiedni obiekt z Dashboardu do każdej instancji `Card` za pomocą property bindingu, na przykład:
 
 ```
-<app-card
-  [title]="'Active Missions'"
-  [quantity]="12"
-/>
+<app-card [card]="totalMissions"></app-card>
 ```
 
-Każda karta powinna otrzymać inne wartości `title` i `quantity`.
-
-💡 Wymagany input zawsze musi otrzymać wartość. Input z wartością domyślną możesz pominąć, wtedy Angular użyje wartości domyślnej.
+💡 Wymagany input musi zawsze otrzymać wartość. Każda karta powinna otrzymać inny obiekt, dzięki czemu jeden komponent wyświetli różne dane.
 
 ## Jak zacząć
 
