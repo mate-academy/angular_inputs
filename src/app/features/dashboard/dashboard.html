@@ -2,25 +2,8 @@
 <p>Here's what's happening on the moonbase.</p>
 
 <section class="status-container">
-
-  <article class="status-card">
-    <h3>Total Missions</h3>
-    <span>4</span>
-  </article>
-  
-  <article class="status-card">
-    <h3>Active Missions</h3>
-    <span>1</span>
-  </article>
-  
-  <article class="status-card">
-    <h3>Open Incidents</h3>
-    <span>2</span>
-  </article>
-  
-  <article class="status-card">
-    <h3>Critical Incidents</h3>
-    <span>1</span>
-  </article>
-
+  <app-card [card]="totalMissions" ></app-card>
+  <app-card [card]="activeMissions" ></app-card>
+  <app-card [card]="openIncidents" ></app-card>
+  <app-card [card]="criticalIncidents" ></app-card>
 </section>
