@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  width: 100%;
+}
+
+.status-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  padding: 2rem 1rem;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+
+  h3 {
+    font-weight: 400;
+  }
+
+  span {
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+    margin: 0.3rem 0;
+  }
+}
